@@ -1,0 +1,607 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans);}
+.w{padding:1.5rem 0;}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem;}
+.sec{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-tertiary);margin:2rem 0 .75rem;}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:1rem 0;}
+.mc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.85rem 1rem;}
+.mc .lb{font-size:12px;color:var(--color-text-tertiary);margin-bottom:4px;}
+.mc .vl{font-size:20px;font-weight:500;}
+.mc .sb{font-size:12px;color:var(--color-text-secondary);margin-top:2px;}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:.7rem;}
+.row label{font-size:13px;color:var(--color-text-secondary);min-width:165px;}
+.row input[type=range]{flex:1;}
+.row .vv{font-size:14px;font-weight:500;min-width:65px;text-align:right;color:var(--color-text-primary);}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1rem 0;}
+.jar-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0;}
+.jar{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;text-align:center;}
+.jar .jicon{margin-bottom:5px;}
+.jar .jname{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.jar .jamt{font-size:20px;font-weight:500;margin-bottom:2px;}
+.jar .jpct{font-size:11px;color:var(--color-text-secondary);}
+.bw{height:7px;background:var(--color-background-secondary);border-radius:4px;margin-top:7px;overflow:hidden;}
+.bf{height:100%;border-radius:4px;}
+.evbtn{display:flex;align-items:center;gap:8px;width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:.6rem 1rem;font-size:14px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);margin-bottom:6px;text-align:left;}
+.evbtn:hover{background:var(--color-background-secondary);}
+.evbtn .ebicon{width:32px;height:32px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
+.evbtn .eblabel{flex:1;font-size:13px;font-weight:500;color:var(--color-text-primary);}
+.evbtn .ebamt{font-size:13px;font-weight:500;color:#3B6D11;}
+.evbtn .ebsub{font-size:11px;color:var(--color-text-secondary);}
+.ev-col{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.ev-group-title{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-tertiary);margin:1rem 0 .4rem;}
+.log-item{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px;}
+.log-item:last-child{border-bottom:none;}
+.plus{color:#3B6D11;font-weight:500;}
+.goal-btn{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:.75rem 1rem;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);text-align:left;margin-bottom:6px;width:100%;display:flex;align-items:center;gap:10px;}
+.goal-btn:hover{background:var(--color-background-secondary);}
+.goal-btn.active-goal{border:2px solid #185FA5;background:#E6F1FB;}
+.goal-btn .gicon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.goal-btn .gname{font-size:13px;font-weight:500;color:var(--color-text-primary);}
+.goal-btn .gprice{font-size:12px;color:var(--color-text-secondary);}
+.goal-bar{height:14px;border-radius:7px;background:var(--color-background-secondary);margin:8px 0;overflow:hidden;}
+.goal-fill{height:100%;border-radius:7px;background:#85B7EB;transition:width .4s;}
+.sort-zone{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.75rem 1rem;min-height:120px;}
+.sort-zone.drag-over{border-color:#185FA5;background:#E6F1FB;}
+.sort-item{display:flex;justify-content:space-between;align-items:center;padding:.45rem .6rem;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:grab;font-size:13px;color:var(--color-text-primary);margin-bottom:5px;user-select:none;}
+.sort-item:active{cursor:grabbing;}
+.sort-item.in-good{border-color:#639922;background:#EAF3DE;color:#3B6D11;}
+.sort-item.in-bad{border-color:#E24B4A;background:#FCEBEB;color:#A32D2D;}
+.quiz-opt{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.6rem 1rem;margin-bottom:.45rem;cursor:pointer;font-size:14px;color:var(--color-text-primary);}
+.quiz-opt:hover{background:var(--color-background-secondary);}
+.quiz-opt.ok{background:#EAF3DE;border-color:#639922;color:#3B6D11;}
+.quiz-opt.nok{background:#FCEBEB;border-color:#E24B4A;color:#A32D2D;}
+.fb{font-size:13px;margin-top:.5rem;padding:.6rem .9rem;border-radius:var(--border-radius-md);display:none;}
+.fb.show{display:block;}
+.fb.ok{background:#EAF3DE;color:#3B6D11;}
+.fb.nok{background:#FCEBEB;color:#A32D2D;}
+.act-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem;display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.act-icon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+.act-body .atitle{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.act-body .asub{font-size:12px;color:var(--color-text-secondary);}
+.act-body .aamt{font-size:13px;font-weight:500;color:#3B6D11;margin-top:3px;}
+.age-tabs{display:flex;gap:6px;margin-bottom:1rem;}
+.age-tab{padding:5px 14px;border-radius:20px;border:0.5px solid var(--color-border-secondary);font-size:13px;cursor:pointer;background:transparent;color:var(--color-text-secondary);}
+.age-tab.active{background:#EEEDFE;border-color:#534AB7;color:#3C3489;font-weight:500;}
+.step-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:1rem;}
+.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;}
+
+.top-menu{
+position:sticky;
+top:0;
+z-index:999;
+background:#ffffff;
+border:2px solid #d7dce5;
+border-radius:18px;
+padding:12px;
+margin-bottom:22px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+box-shadow:0 4px 14px rgba(0,0,0,.06);
+}
+.top-menu a{
+text-decoration:none;
+padding:10px 16px;
+border:2px solid #185FA5;
+border-radius:14px;
+font-size:13px;
+font-weight:600;
+color:#185FA5;
+background:#fff;
+transition:all .2s ease;
+}
+.top-menu a:hover{
+background:#185FA5;
+color:#fff;
+transform:translateY(-1px);
+}
+.evbtn,.goal-btn,.quiz-opt,.age-tab{
+border:2px solid var(--color-border-secondary)!important;
+background:#fff!important;
+box-shadow:0 2px 6px rgba(0,0,0,.04);
+transition:all .2s ease;
+}
+.evbtn:hover,.goal-btn:hover,.quiz-opt:hover,.age-tab:hover{
+transform:translateY(-1px);
+border-color:#185FA5!important;
+}
+.goal-btn.active-goal{
+border:2px solid #185FA5!important;
+box-shadow:0 0 0 3px rgba(24,95,165,.12);
+}
+.card{
+border:1.5px solid #dbe1ea!important;
+box-shadow:0 2px 10px rgba(0,0,0,.03);
+}
+.sec{
+padding-top:14px;
+border-top:1px dashed #d7dce5;
+}
+
+</style>
+
+<div class="w" role="main">
+<h2 class="sr-only">Atelier banii inteligenti pentru copii — alocatie premii cadouri activitati platite</h2>
+
+<div class="top-menu">
+<a href="#lectia1">💰 Lecția 1</a>
+<a href="#lectia2">🐷 Lecția 2</a>
+<a href="#lectia3">🎯 Lecția 3</a>
+<a href="#lectia4">⚖️ Lecția 4</a>
+<a href="#lectia5">❓ Lecția 5</a>
+<a href="#lectia6">💼 Lecția 6</a>
+<a href="#plan">🏆 Plan Campion</a>
+</div>
+
+
+<div style="background:#EEEDFE;border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.5rem;border-left:3px solid #534AB7;border-top-left-radius:0;border-bottom-left-radius:0;">
+  <p style="font-size:15px;font-weight:500;color:#3C3489;margin-bottom:4px;"><i class="ti ti-star" aria-hidden="true" style="font-size:18px;margin-right:6px;vertical-align:-2px;"></i>Atelierul banilor inteligenti</p>
+  <p style="font-size:13px;color:#534AB7;">Ai 250 lei alocatie pe luna. Hai sa invatam impreuna cum sa faci banii sa lucreze pentru tine!</p>
+</div>
+
+<p class="sec"><i class="ti ti-coin" aria-hidden="true" style="font-size:13px;margin-right:4px;"></i><span id="lectia1"></span>Lectia 1 — De unde vin banii tai?</p>
+<div class="card">
+  <h3 style="font-size:16px;font-weight:500;margin-bottom:.75rem;">Apasa pe fiecare sursa de bani</h3>
+
+  <p class="ev-group-title"><i class="ti ti-calendar" aria-hidden="true"></i> Alocatie lunara</p>
+  <div class="ev-col">
+    <button class="evbtn" onclick="addMoney('Alocatie lunara',250,'regular')">
+      <div class="ebicon" style="background:#EEEDFE;color:#3C3489;"><i class="ti ti-wallet" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Alocatie lunara</div><div class="ebsub">De la parinti, lunar</div></div>
+      <div class="ebamt">+250 lei</div>
+    </button>
+  </div>
+
+  <p class="ev-group-title"><i class="ti ti-tools" aria-hidden="true"></i> Munci platite acasa</p>
+  <div class="ev-col">
+    <button class="evbtn" onclick="addMoney('Ajutat la cumparaturi',20,'task')">
+      <div class="ebicon" style="background:#E1F5EE;color:#0F6E56;"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Cumparaturi</div><div class="ebsub">Ajutat la piata</div></div>
+      <div class="ebamt">+20 lei</div>
+    </button>
+    <button class="evbtn" onclick="addMoney('Spalat masina',30,'task')">
+      <div class="ebicon" style="background:#E1F5EE;color:#0F6E56;"><i class="ti ti-car" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Spalat masina</div><div class="ebsub">Curatenie auto</div></div>
+      <div class="ebamt">+30 lei</div>
+    </button>
+    <button class="evbtn" onclick="addMoney('Tuns iarba / gradina',25,'task')">
+      <div class="ebicon" style="background:#E1F5EE;color:#0F6E56;"><i class="ti ti-plant" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Gradina</div><div class="ebsub">Tuns iarba, udat</div></div>
+      <div class="ebamt">+25 lei</div>
+    </button>
+    <button class="evbtn" onclick="addMoney('Ajutat cu curatenia',15,'task')">
+      <div class="ebicon" style="background:#E1F5EE;color:#0F6E56;"><i class="ti ti-home" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Curatenie</div><div class="ebsub">Ajutat in casa</div></div>
+      <div class="ebamt">+15 lei</div>
+    </button>
+  </div>
+
+  <p class="ev-group-title"><i class="ti ti-school" aria-hidden="true"></i> Premii si recompense</p>
+  <div class="ev-col">
+    <button class="evbtn" onclick="addMoney('Nota 10 la scoala',20,'reward')">
+      <div class="ebicon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-pencil" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Nota 10</div><div class="ebsub">Recompensa scolara</div></div>
+      <div class="ebamt">+20 lei</div>
+    </button>
+    <button class="evbtn" onclick="addMoney('Premiu olimpiada',150,'reward')">
+      <div class="ebicon" style="background:#FAEEDA;color:#854F0B;"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Olimpiada</div><div class="ebsub">Premiu concurs</div></div>
+      <div class="ebamt">+150 lei</div>
+    </button>
+  </div>
+
+  <p class="ev-group-title"><i class="ti ti-gift" aria-hidden="true"></i> Cadouri</p>
+  <div class="ev-col">
+    <button class="evbtn" onclick="addMoney('Cadou ziua de nastere',200,'gift')">
+      <div class="ebicon" style="background:#FBEAF0;color:#72243E;"><i class="ti ti-cake" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Ziua de nastere</div><div class="ebsub">Cadou bani</div></div>
+      <div class="ebamt">+200 lei</div>
+    </button>
+    <button class="evbtn" onclick="addMoney('Cadou Craciun',100,'gift')">
+      <div class="ebicon" style="background:#FBEAF0;color:#72243E;"><i class="ti ti-snowflake" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Craciun</div><div class="ebsub">Cadou de sarbatori</div></div>
+      <div class="ebamt">+100 lei</div>
+    </button>
+    <button class="evbtn" onclick="addMoney('Cadou bunici',50,'gift')">
+      <div class="ebicon" style="background:#FBEAF0;color:#72243E;"><i class="ti ti-heart" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Cadou bunici</div><div class="ebsub">Surpriza de la bunici</div></div>
+      <div class="ebamt">+50 lei</div>
+    </button>
+    <button class="evbtn" onclick="addMoney('Cadou Paste',75,'gift')">
+      <div class="ebicon" style="background:#FBEAF0;color:#72243E;"><i class="ti ti-star" aria-hidden="true"></i></div>
+      <div><div class="eblabel">Paste</div><div class="ebsub">Cadou de Paste</div></div>
+      <div class="ebamt">+75 lei</div>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+  <div id="event-log" style="max-height:150px;overflow-y:auto;"></div>
+  <div class="mg" style="margin-top:.75rem;">
+    <div class="mc"><div class="lb">Total luna aceasta</div><div class="vl" id="total-in" style="color:#3B6D11;">0 lei</div></div>
+    <div class="mc"><div class="lb">Din munca ta</div><div class="vl" id="task-in" style="color:#185FA5;">0 lei</div></div>
+    <div class="mc"><div class="lb">Din cadouri</div><div class="vl" id="gift-in" style="color:#534AB7;">0 lei</div></div>
+  </div>
+</div>
+
+<p class="sec"><i class="ti ti-pig" aria-hidden="true" style="font-size:13px;margin-right:4px;"></i><span id="lectia2"></span>Lectia 2 — Cele 4 puscute ale tale</p>
+<div class="card">
+  <h3 style="font-size:16px;font-weight:500;margin-bottom:.4rem;">Imparte banii in 4 locuri</h3>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:1rem;">Regleaza suma primita si vei vedea exact cat merge in fiecare puscuta:</p>
+  <div class="row">
+    <label>Bani de impartit (lei)</label>
+    <input type="range" id="split-amt" min="50" max="700" value="250" step="10" oninput="calcJars()">
+    <span class="vv" id="split-out">250 lei</span>
+  </div>
+  <div class="jar-grid">
+    <div class="jar">
+      <div class="jicon"><i class="ti ti-sparkles" aria-hidden="true" style="font-size:24px;color:#854F0B;"></i></div>
+      <div class="jname">Cheltuieli</div>
+      <div class="jamt" id="j-spend" style="color:#854F0B;">125 lei</div>
+      <div class="jpct">50% — lucruri de azi</div>
+      <div class="bw"><div class="bf" id="b-spend" style="width:100%;background:#FAC775;"></div></div>
+    </div>
+    <div class="jar">
+      <div class="jicon"><i class="ti ti-device-floppy" aria-hidden="true" style="font-size:24px;color:#185FA5;"></i></div>
+      <div class="jname">Economii</div>
+      <div class="jamt" id="j-save" style="color:#185FA5;">75 lei</div>
+      <div class="jpct">30% — pentru visuri mari</div>
+      <div class="bw"><div class="bf" id="b-save" style="width:60%;background:#85B7EB;"></div></div>
+    </div>
+    <div class="jar">
+      <div class="jicon"><i class="ti ti-trending-up" aria-hidden="true" style="font-size:24px;color:#3B6D11;"></i></div>
+      <div class="jname">Investitii</div>
+      <div class="jamt" id="j-inv" style="color:#3B6D11;">25 lei</div>
+      <div class="jpct">10% — banii care cresc</div>
+      <div class="bw"><div class="bf" id="b-inv" style="width:20%;background:#C0DD97;"></div></div>
+    </div>
+    <div class="jar">
+      <div class="jicon"><i class="ti ti-heart" aria-hidden="true" style="font-size:24px;color:#993556;"></i></div>
+      <div class="jname">Daruire</div>
+      <div class="jamt" id="j-give" style="color:#993556;">25 lei</div>
+      <div class="jpct">10% — pentru altii</div>
+      <div class="bw"><div class="bf" id="b-give" style="width:20%;background:#ED93B1;"></div></div>
+    </div>
+  </div>
+  <div style="background:#E1F5EE;border-radius:var(--border-radius-md);padding:.75rem 1rem;font-size:13px;color:#0F6E56;margin-top:.25rem;">
+    <i class="ti ti-bulb" aria-hidden="true" style="margin-right:6px;"></i>
+    <strong>Puscuta de investitii</strong> este cea mai speciala — banii pusi acolo lucreaza singuri si aduc si mai multi bani, chiar si cand tu dormi!
+  </div>
+</div>
+
+<p class="sec"><i class="ti ti-target" aria-hidden="true" style="font-size:13px;margin-right:4px;"></i><span id="lectia3"></span>Lectia 3 — Calculatorul visului tau</p>
+<div class="card">
+  <h3 style="font-size:16px;font-weight:500;margin-bottom:.75rem;">Ce vrei sa-ti cumperi? Alege si calculeaza!</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:1rem;">
+    <button class="goal-btn" id="gb-0" onclick="setGoal(0,'Carte noua',35,'ti-book','#EEEDFE','#3C3489')">
+      <div class="gicon" style="background:#EEEDFE;"><i class="ti ti-book" aria-hidden="true" style="color:#3C3489;font-size:18px;"></i></div>
+      <div><div class="gname">Carte noua</div><div class="gprice">35 lei</div></div>
+    </button>
+    <button class="goal-btn" id="gb-1" onclick="setGoal(1,'Board game',500,'ti-puzzle','#FAEEDA','#854F0B')">
+      <div class="gicon" style="background:#FAEEDA;"><i class="ti ti-puzzle" aria-hidden="true" style="color:#854F0B;font-size:18px;"></i></div>
+      <div><div class="gname">Board game</div><div class="gprice">500 lei</div></div>
+    </button>
+    <button class="goal-btn" id="gb-2" onclick="setGoal(2,'Casti wireless',150,'ti-headphones','#E1F5EE','#0F6E56')">
+      <div class="gicon" style="background:#E1F5EE;"><i class="ti ti-headphones" aria-hidden="true" style="color:#0F6E56;font-size:18px;"></i></div>
+      <div><div class="gname">Casti wireless</div><div class="gprice">150 lei</div></div>
+    </button>
+    <button class="goal-btn" id="gb-3" onclick="setGoal(3,'Bicicleta',600,'ti-bike','#E6F1FB','#185FA5')">
+      <div class="gicon" style="background:#E6F1FB;"><i class="ti ti-bike" aria-hidden="true" style="color:#185FA5;font-size:18px;"></i></div>
+      <div><div class="gname">Bicicleta</div><div class="gprice">600 lei</div></div>
+    </button>
+    <button class="goal-btn" id="gb-4" onclick="setGoal(4,'Tableta',1500,'ti-device-tablet','#FBEAF0','#72243E')">
+      <div class="gicon" style="background:#FBEAF0;"><i class="ti ti-device-tablet" aria-hidden="true" style="color:#72243E;font-size:18px;"></i></div>
+      <div><div class="gname">Tableta</div><div class="gprice">1.500 lei</div></div>
+    </button>
+    <button class="goal-btn" id="gb-5" onclick="setGoal(5,'Telefon',3500,'ti-device-mobile','#EEEDFE','#3C3489')">
+      <div class="gicon" style="background:#EEEDFE;"><i class="ti ti-device-mobile" aria-hidden="true" style="color:#3C3489;font-size:18px;"></i></div>
+      <div><div class="gname">Telefon</div><div class="gprice">3.500 lei</div></div>
+    </button>
+    <button class="goal-btn" id="gb-6" onclick="setGoal(6,'Haine de firma',500,'ti-shirt','#FAEEDA','#854F0B')">
+      <div class="gicon" style="background:#FAEEDA;"><i class="ti ti-shirt" aria-hidden="true" style="color:#854F0B;font-size:18px;"></i></div>
+      <div><div class="gname">Haine de firma</div><div class="gprice">500 lei</div></div>
+    </button>
+    <button class="goal-btn" id="gb-7" onclick="setGoal(7,'Curs de perfectionare',1500,'ti-certificate','#E1F5EE','#0F6E56')">
+      <div class="gicon" style="background:#E1F5EE;"><i class="ti ti-certificate" aria-hidden="true" style="color:#0F6E56;font-size:18px;"></i></div>
+      <div><div class="gname">Curs de perfectionare</div><div class="gprice">1.500 lei</div></div>
+    </button>
+    <button class="goal-btn" id="gb-8" onclick="setGoal(8,'Consola jocuri',1500,'ti-device-gamepad-2','#FCEBEB','#A32D2D')">
+      <div class="gicon" style="background:#FCEBEB;"><i class="ti ti-device-gamepad-2" aria-hidden="true" style="color:#A32D2D;font-size:18px;"></i></div>
+      <div><div class="gname">Consola jocuri</div><div class="gprice">1.500 lei</div></div>
+    </button>
+  </div>
+
+  <div id="goal-display" style="display:none;">
+    <div class="divider"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;">
+      <span style="font-size:15px;font-weight:500;color:var(--color-text-primary);" id="goal-name-display">—</span>
+      <span style="font-size:13px;font-weight:500;color:#185FA5;" id="goal-price-display">—</span>
+    </div>
+    <div class="row">
+      <label>Cat ai strans deja (lei)</label>
+      <input type="range" id="goal-saved" min="0" max="3500" value="0" step="10" oninput="updateGoal()">
+      <span class="vv" id="gs-out">0 lei</span>
+    </div>
+    <div class="row">
+      <label>Economisesti lunar (lei)</label>
+      <input type="range" id="goal-monthly" min="10" max="250" value="75" step="5" oninput="updateGoal()">
+      <span class="vv" id="gm-out">75 lei</span>
+    </div>
+    <div class="goal-bar"><div class="goal-fill" id="goal-fill" style="width:0%;"></div></div>
+    <div class="mg">
+      <div class="mc"><div class="lb">Cat mai lipseste</div><div class="vl" id="goal-left" style="color:#A32D2D;">0 lei</div></div>
+      <div class="mc"><div class="lb">Luni pana la vis</div><div class="vl" id="goal-months" style="color:#185FA5;">0</div></div>
+      <div class="mc"><div class="lb">Progres</div><div class="vl" id="goal-pct" style="color:#3B6D11;">0%</div></div>
+    </div>
+    <div id="goal-msg" style="font-size:13px;padding:.6rem .9rem;border-radius:var(--border-radius-md);background:#E6F1FB;color:#185FA5;margin-top:.5rem;"></div>
+  </div>
+</div>
+
+<p class="sec"><i class="ti ti-scale" aria-hidden="true" style="font-size:13px;margin-right:4px;"></i><span id="lectia4"></span>Lectia 4 — Ce iti aduce bani vs ce iti ia bani?</p>
+<div class="card">
+  <h3 style="font-size:16px;font-weight:500;margin-bottom:.5rem;">Trage cartile in rubricile corecte</h3>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:1rem;">Apuca un cartonas si trage-l in rubrica potrivita. O gasca cu oua de aur iti aduce bani — o gaura in buzunar ti-i ia!</p>
+  <div id="sort-bank" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;padding:.75rem;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);min-height:48px;"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div>
+      <div style="font-size:12px;font-weight:500;color:#3B6D11;margin-bottom:6px;"><i class="ti ti-arrow-down-circle" aria-hidden="true" style="margin-right:4px;"></i>Iti aduce bani</div>
+      <div class="sort-zone" id="zone-good" ondragover="allowDrop(event)" ondrop="dropItem(event,'good')"><p id="hint-good" style="font-size:12px;color:var(--color-text-tertiary);text-align:center;margin-top:.5rem;">Trage aici cartile bune</p></div>
+    </div>
+    <div>
+      <div style="font-size:12px;font-weight:500;color:#A32D2D;margin-bottom:6px;"><i class="ti ti-arrow-up-circle" aria-hidden="true" style="margin-right:4px;"></i>Iti ia bani</div>
+      <div class="sort-zone" id="zone-bad" ondragover="allowDrop(event)" ondrop="dropItem(event,'bad')"><p id="hint-bad" style="font-size:12px;color:var(--color-text-tertiary);text-align:center;margin-top:.5rem;">Trage aici cartile rele</p></div>
+    </div>
+  </div>
+  <div id="sort-result" style="margin-top:.75rem;font-size:13px;padding:.6rem .9rem;border-radius:var(--border-radius-md);display:none;"></div>
+</div>
+
+<p class="sec"><i class="ti ti-help-circle" aria-hidden="true" style="font-size:13px;margin-right:4px;"></i><span id="lectia5"></span>Lectia 5 — Provocari</p>
+
+<div class="card">
+  <h3 style="font-size:16px;font-weight:500;margin-bottom:.5rem;">Provocarea 1 — Ziua de nastere</h3>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:.75rem;">Esti aniversat si primesti <strong style="color:var(--color-text-primary);">200 lei</strong> cadou. Vrei casti de 150 lei. Ce faci mai intai?</p>
+  <div class="quiz-opt" onclick="quizAns(this,'q1','b')">a) Cumpar imediat castile — merita, e ziua mea!</div>
+  <div class="quiz-opt" onclick="quizAns(this,'q1','a')" data-ok="q1">b) Impart in puscute (100+60+20+20 = 200 lei distribuit), din partea de cheltuieli (100 lei) iau decizia</div>
+  <div class="quiz-opt" onclick="quizAns(this,'q1','b')">c) Pun toti banii la economii</div>
+  <div class="fb" id="fb-q1"></div>
+</div>
+
+<div class="card">
+  <h3 style="font-size:16px;font-weight:500;margin-bottom:.5rem;">Provocarea 2 — Nota 10!</h3>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:.75rem;">Ai luat nota 10 si primesti <strong style="color:var(--color-text-primary);">20 lei</strong>. Ai deja 80 lei strans pentru bicicleta (600 lei). Ce faci?</p>
+  <div class="quiz-opt" onclick="quizAns(this,'q2','b')">a) Ii cheltuiesc pe inghetata cu prietenii</div>
+  <div class="quiz-opt" onclick="quizAns(this,'q2','a')" data-ok="q2">b) Impart: 10 lei la economii, 2 lei investitii, 2 lei daruire, 6 lei pot cheltui — bicicleta se apropie!</div>
+  <div class="quiz-opt" onclick="quizAns(this,'q2','b')">c) Ii dau toti parintilor</div>
+  <div class="fb" id="fb-q2"></div>
+</div>
+
+<div class="card">
+  <h3 style="font-size:16px;font-weight:500;margin-bottom:.5rem;">Provocarea 3 — Vecinul cu florile</h3>
+  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:.75rem;">Vecina pleaca 2 saptamani si iti ofera <strong style="color:var(--color-text-primary);">30 lei</strong> sa ai grija de florile ei. Ce reprezinta acesti bani?</p>
+  <div class="quiz-opt" onclick="quizAns(this,'q3','b')">a) Sunt bani de buzunar — ii cheltuiesc imediat</div>
+  <div class="quiz-opt" onclick="quizAns(this,'q3','b')">b) Sunt prea putini, nu merita efortul</div>
+  <div class="quiz-opt" onclick="quizAns(this,'q3','a')" data-ok="q3">c) Sunt bani castigati din munca mea — fac treaba bine si poate devin o activitate platita regulata!</div>
+  <div class="fb" id="fb-q3"></div>
+</div>
+
+<p class="sec"><i class="ti ti-briefcase" aria-hidden="true" style="font-size:13px;margin-right:4px;"></i><span id="lectia6"></span>Lectia 6 — Activitati platite potrivite varstei tale</p>
+<div class="card">
+  <h3 style="font-size:16px;font-weight:500;margin-bottom:.75rem;">Alege grupa ta de varsta</h3>
+  <div class="age-tabs">
+    <button class="age-tab active" onclick="showAge(0,this)">8 – 10 ani</button>
+    <button class="age-tab" onclick="showAge(1,this)">11 – 13 ani</button>
+    <button class="age-tab" onclick="showAge(2,this)">14 – 16 ani</button>
+    <button class="age-tab" onclick="showAge(3,this)">17+ ani</button>
+  </div>
+  <div id="age-content"></div>
+</div>
+
+<p class="sec"><i class="ti ti-map-2" aria-hidden="true" style="font-size:13px;margin-right:4px;"></i><span id="plan"></span>Planul tau de campion</p>
+<div class="card">
+  <div class="step-row">
+    <div class="step-num" style="background:#FAEEDA;color:#854F0B;">1</div>
+    <div><p style="font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;">Imparte inainte sa cheltuiesti — mereu</p><p style="font-size:13px;color:var(--color-text-secondary);">50% cheltuieli, 30% economii, 10% investitii, 10% daruire. De fiecare data, indiferent de suma.</p></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#E6F1FB;color:#185FA5;">2</div>
+    <div><p style="font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;">Alege un vis si tinteste spre el</p><p style="font-size:13px;color:var(--color-text-secondary);">Scrie visul pe o hartie si pune-o pe pusculita de economii. In fiecare luna esti mai aproape.</p></div>
+  </div>
+  <div class="step-row">
+    <div class="step-num" style="background:#EAF3DE;color:#3B6D11;">3</div>
+    <div><p style="font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;">Nu atinge niciodata puscuta de investitii</p><p style="font-size:13px;color:var(--color-text-secondary);">Cu cat o lasi mai mult, cu atat creste mai mult — e magia dobanzii compuse!</p></div>
+  </div>
+  <div class="step-row" style="margin-bottom:0;">
+    <div class="step-num" style="background:#EEEDFE;color:#3C3489;">4</div>
+    <div><p style="font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;">Cauta mereu o activitate platita noua</p><p style="font-size:13px;color:var(--color-text-secondary);">Fiecare leu castigat prin munca ta valoreaza dublu — inveti si castigi in acelasi timp!</p></div>
+  </div>
+</div>
+</div>
+
+<script>
+function fmt(n){return Math.round(n).toLocaleString('ro-RO');}
+let totalIn=0,taskIn=0,giftIn=0;
+function addMoney(name,amt,type){
+  totalIn+=amt; if(type==='task'||type==='reward') taskIn+=amt; if(type==='gift') giftIn+=amt;
+  document.getElementById('total-in').textContent=fmt(totalIn)+' lei';
+  document.getElementById('task-in').textContent=fmt(taskIn)+' lei';
+  document.getElementById('gift-in').textContent=fmt(giftIn)+' lei';
+  const log=document.getElementById('event-log');
+  const d=document.createElement('div'); d.className='log-item';
+  const icon=type==='gift'?'ti-gift':type==='task'||type==='reward'?'ti-star':'ti-coin';
+  d.innerHTML=`<span><i class="ti ${icon}" aria-hidden="true" style="font-size:14px;margin-right:6px;color:var(--color-text-secondary);"></i>${name}</span><span class="plus">+${fmt(amt)} lei</span>`;
+  log.prepend(d);
+}
+
+function calcJars(){
+  const v=parseInt(document.getElementById('split-amt').value);
+  document.getElementById('split-out').textContent=fmt(v)+' lei';
+  const spend=Math.round(v*.5), save=Math.round(v*.3), inv=Math.round(v*.1), give=v-spend-save-inv;
+  document.getElementById('j-spend').textContent=fmt(spend)+' lei';
+  document.getElementById('j-save').textContent=fmt(save)+' lei';
+  document.getElementById('j-inv').textContent=fmt(inv)+' lei';
+  document.getElementById('j-give').textContent=fmt(give)+' lei';
+  document.getElementById('b-spend').style.width='100%';
+  document.getElementById('b-save').style.width=Math.round((save/spend)*100)+'%';
+  document.getElementById('b-inv').style.width=Math.round((inv/spend)*100)+'%';
+  document.getElementById('b-give').style.width=Math.round((give/spend)*100)+'%';
+}
+calcJars();
+
+let activeGoalIdx=-1, goalTarget=0;
+function setGoal(idx,name,price){
+  goalTarget=price; activeGoalIdx=idx;
+  document.querySelectorAll('.goal-btn').forEach((b,i)=>b.classList.toggle('active-goal',i===idx));
+  document.getElementById('goal-name-display').textContent=name;
+  document.getElementById('goal-price-display').textContent=fmt(price)+' lei';
+  document.getElementById('goal-saved').max=price;
+  document.getElementById('goal-saved').value=0;
+  document.getElementById('goal-monthly').value=75;
+  document.getElementById('goal-display').style.display='block';
+  updateGoal();
+}
+function updateGoal(){
+  const saved=parseInt(document.getElementById('goal-saved').value);
+  const monthly=parseInt(document.getElementById('goal-monthly').value);
+  document.getElementById('gs-out').textContent=fmt(saved)+' lei';
+  document.getElementById('gm-out').textContent=fmt(monthly)+' lei';
+  const left=Math.max(0,goalTarget-saved);
+  const months=monthly>0?Math.ceil(left/monthly):999;
+  const pct=Math.min(100,Math.round((saved/goalTarget)*100));
+  document.getElementById('goal-left').textContent=fmt(left)+' lei';
+  document.getElementById('goal-months').textContent=months>99?'99+':months;
+  document.getElementById('goal-pct').textContent=pct+'%';
+  document.getElementById('goal-fill').style.width=pct+'%';
+  const msg=document.getElementById('goal-msg');
+  if(pct>=100){msg.textContent='Felicitari! Ai suficienti bani! Merge sa cumperi?';msg.style.background='#EAF3DE';msg.style.color='#3B6D11';}
+  else if(months<=2){msg.textContent='Wow, mai ai doar '+months+' luni! Esti aproape!';}
+  else if(months<=6){msg.textContent='In '+months+' luni esti acolo. Daca mai faci si o mica munca platita, ajungi mai repede!';}
+  else{msg.textContent='In '+months+' luni ajungi la visul tau. Incearca sa maresti suma lunara sau cauta o activitate platita!';}
+}
+
+const sortItems=[
+  {id:'s1',label:'Pusculita cu bani',good:true},
+  {id:'s2',label:'Jucarie scumpa',good:false},
+  {id:'s3',label:'Carte educativa',good:true},
+  {id:'s4',label:'Dulciuri in fiecare zi',good:false},
+  {id:'s5',label:'Ajuti vecinul, castigi bani',good:true},
+  {id:'s6',label:'Jocuri platite pe telefon',good:false},
+  {id:'s7',label:'Curs de programare',good:true},
+  {id:'s8',label:'Haine pe care le porti o data',good:false},
+];
+let sortAnswers={};
+function buildSort(){
+  const bank=document.getElementById('sort-bank');
+  sortItems.forEach(it=>{
+    const d=document.createElement('div');
+    d.className='sort-item'; d.id='si-'+it.id; d.draggable=true;
+    d.textContent=it.label;
+    d.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',it.id);});
+    bank.appendChild(d);
+  });
+}
+function allowDrop(e){e.preventDefault();e.currentTarget.classList.add('drag-over');}
+function dropItem(e,zone){
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const id=e.dataTransfer.getData('text/plain');
+  const el=document.getElementById('si-'+id);
+  if(!el) return;
+  const it=sortItems.find(x=>x.id===id);
+  const correct=(zone==='good'&&it.good)||(zone==='bad'&&!it.good);
+  el.className='sort-item '+(correct?'in-good':'in-bad');
+  sortAnswers[id]=zone;
+  document.getElementById('hint-good').style.display='none';
+  document.getElementById('hint-bad').style.display='none';
+  document.getElementById('zone-'+zone).appendChild(el);
+  if(Object.keys(sortAnswers).length===sortItems.length){
+    const correct=sortItems.filter(it=>(sortAnswers[it.id]==='good')===it.good).length;
+    const res=document.getElementById('sort-result');
+    res.style.display='block';
+    if(correct===sortItems.length){res.style.background='#EAF3DE';res.style.color='#3B6D11';res.textContent='Bravo! Ai sortat corect toate cartile! Stii exact ce iti aduce si ce iti ia bani!';}
+    else{res.style.background='#FAEEDA';res.style.color='#854F0B';res.textContent='Ai '+correct+' din '+sortItems.length+' corecte. Cartile marcate cu rosu nu au mers in rubrica potrivita — mai gandeste-te!';}
+  }
+}
+document.querySelectorAll('.sort-zone').forEach(z=>{z.addEventListener('dragleave',e=>e.currentTarget.classList.remove('drag-over'));});
+buildSort();
+
+const ageData=[
+  {
+    label:'8 – 10 ani',
+    items:[
+      {icon:'ti-plant',bg:'#E1F5EE',ic:'#0F6E56',title:'Udat plantele vecinilor',sub:'Cat timp sunt plecati in vacanta',amt:'15–25 lei / zi'},
+      {icon:'ti-dog',bg:'#FAEEDA',ic:'#854F0B',title:'Plimbat cainele vecinului',sub:'O plimbare de 30 min',amt:'10–20 lei / plimbare'},
+      {icon:'ti-home',bg:'#E6F1FB',ic:'#185FA5',title:'Ajutat la curatenie acasa',sub:'Aspirat, sters praful, ordonat',amt:'15–30 lei / sesiune'},
+      {icon:'ti-shopping-cart',bg:'#EEEDFE',ic:'#3C3489',title:'Dus la cumparaturi',sub:'Ajutat parintii / vecinii',amt:'10–20 lei / iesire'},
+      {icon:'ti-recycle',bg:'#E1F5EE',ic:'#0F6E56',title:'Colectat sticle si hartie',sub:'Dus la centrul de reciclare',amt:'5–15 lei / saptamana'},
+      {icon:'ti-star',bg:'#FAEEDA',ic:'#854F0B',title:'Ajutat la spalat masina',sub:'Spalat si sters masina familiei',amt:'20–30 lei / spalare'},
+    ]
+  },
+  {
+    label:'11 – 13 ani',
+    items:[
+      {icon:'ti-pencil',bg:'#EEEDFE',ic:'#3C3489',title:'Meditatie colegi mai mici',sub:'Matematica, engleza, romana',amt:'30–50 lei / ora'},
+      {icon:'ti-device-mobile',bg:'#E6F1FB',ic:'#185FA5',title:'Ajutat bunicii cu telefonul',sub:'Instalat aplicatii, explicat',amt:'20–40 lei / sesiune'},
+      {icon:'ti-photo',bg:'#E1F5EE',ic:'#0F6E56',title:'Fotografiat evenimente mici',sub:'Zile de nastere, petreceri familie',amt:'50–100 lei / eveniment'},
+      {icon:'ti-package',bg:'#FAEEDA',ic:'#854F0B',title:'Vanzut lucruri de care nu ai nevoie',sub:'Jucarii, carti, haine pe OLX',amt:'20–200 lei / produs'},
+      {icon:'ti-brush',bg:'#FBEAF0',ic:'#72243E',title:'Creat felicitari si desene',sub:'Vandut vecinilor si familiei',amt:'10–30 lei / bucata'},
+      {icon:'ti-cake',bg:'#FAEEDA',ic:'#854F0B',title:'Preparat produse de casa',sub:'Prajituri, limonada vanduta',amt:'30–80 lei / lot'},
+    ]
+  },
+  {
+    label:'14 – 16 ani',
+    items:[
+      {icon:'ti-code',bg:'#EEEDFE',ic:'#3C3489',title:'Creat site-uri simple',sub:'WordPress, pagini prezentare',amt:'100–300 lei / site'},
+      {icon:'ti-social',bg:'#E6F1FB',ic:'#185FA5',title:'Administrat social media',sub:'Postari pentru firme mici locale',amt:'50–150 lei / luna'},
+      {icon:'ti-pencil',bg:'#E1F5EE',ic:'#0F6E56',title:'Meditatie elevi mai mici',sub:'Materii de scoala, pregatire examene',amt:'40–70 lei / ora'},
+      {icon:'ti-video',bg:'#FAEEDA',ic:'#854F0B',title:'Creat continut video / foto',sub:'Reels, editare video simpla',amt:'50–200 lei / proiect'},
+      {icon:'ti-printer',bg:'#FBEAF0',ic:'#72243E',title:'Printare si copiere documente',sub:'Serviciu la vecini si familie',amt:'2–5 lei / pagina'},
+      {icon:'ti-package',bg:'#EEEDFE',ic:'#3C3489',title:'Livrat comenzi in cartier',sub:'Colete mici, cumparaturi',amt:'15–25 lei / livrare'},
+    ]
+  },
+  {
+    label:'17+ ani',
+    items:[
+      {icon:'ti-code',bg:'#EEEDFE',ic:'#3C3489',title:'Freelance programare / design',sub:'Proiecte mici pe platforme online',amt:'100–500 lei / proiect'},
+      {icon:'ti-pencil',bg:'#E6F1FB',ic:'#185FA5',title:'Meditatii online sau fizic',sub:'Elevi de gimnaziu si liceu',amt:'60–100 lei / ora'},
+      {icon:'ti-camera',bg:'#E1F5EE',ic:'#0F6E56',title:'Fotografie / videografie',sub:'Evenimente, portrete, produse',amt:'150–400 lei / eveniment'},
+      {icon:'ti-writing',bg:'#FAEEDA',ic:'#854F0B',title:'Copywriting si traduceri',sub:'Texte pentru firme, bloguri',amt:'0.10–0.30 lei / cuvant'},
+      {icon:'ti-chart-bar',bg:'#FBEAF0',ic:'#72243E',title:'Administrat reclame online',sub:'Facebook Ads, Google Ads basic',amt:'100–300 lei / luna'},
+      {icon:'ti-shopping-cart',bg:'#EEEDFE',ic:'#3C3489',title:'Revanzare produse',sub:'Cumparate ieftin, vandute mai scump',amt:'variabil'},
+    ]
+  }
+];
+function showAge(idx,tab){
+  document.querySelectorAll('.age-tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  const cont=document.getElementById('age-content');
+  const data=ageData[idx];
+  cont.innerHTML=data.items.map(a=>`
+    <div class="act-card">
+      <div class="act-icon" style="background:${a.bg};"><i class="ti ${a.icon}" aria-hidden="true" style="color:${a.ic};font-size:18px;"></i></div>
+      <div class="act-body">
+        <div class="atitle">${a.title}</div>
+        <div class="asub">${a.sub}</div>
+        <div class="aamt"><i class="ti ti-coin" aria-hidden="true" style="font-size:13px;margin-right:3px;vertical-align:-1px;"></i>${a.amt}</div>
+      </div>
+    </div>
+  `).join('');
+}
+showAge(0,document.querySelector('.age-tab'));
+
+function quizAns(el,qid,val){
+  const p=el.parentElement;
+  p.querySelectorAll('.quiz-opt').forEach(o=>{o.onclick=null;o.style.cursor='default';});
+  const fb=document.getElementById('fb-'+qid);
+  const isOk=(val==='a');
+  el.classList.add(isOk?'ok':'nok');
+  if(!isOk){const ok=p.querySelector('[data-ok="'+qid+'"]');if(ok)ok.classList.add('ok');}
+  fb.className='fb show '+(isOk?'ok':'nok');
+  const msgs={
+    q1:{ok:'Corect! Intai cele 4 puscute, pe urma decizi cu ce ti-a ramas. Asa functioneaza campionii banilor!',nok:'Ai gresit. Regula e mereu: puscutele primele, cheltuielile dupa. Chiar si de ziua ta!'},
+    q2:{ok:'Super! Chiar si 20 lei impartiti corect te apropie de bicicleta. Fiecare leu conteaza!',nok:'Hm. Dulciurile se termina in 10 minute, dar bicicleta iti face placere ani intregi. Merita sa astepti!'},
+    q3:{ok:'Exact! Orice munca bine facuta poate deveni o sursa regulata de bani. Asa incep cele mai mari afaceri!',nok:'Nu chiar. 30 lei impartiti in puscute inseamna 9 lei la economii, 3 lei la investitii, 3 lei daruire si 15 lei cheltuieli. Nu e deloc putin!'},
+  };
+  fb.textContent=msgs[qid][isOk?'ok':'nok'];
+}
+</script>
