@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Educație Financiară – Economii și Investiții</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#dff6ff,#fef6e4,#f5e8ff);
+color:#243447;
+line-height:1.6;
+padding:20px;
+}
+.container{
+max-width:1200px;
+margin:auto;
+}
+.hero{
+background:linear-gradient(135deg,#5b8def,#8c6ff7);
+color:white;
+padding:30px;
+border-radius:24px;
+margin-bottom:25px;
+box-shadow:0 10px 25px rgba(0,0,0,.12);
+}
+.hero h1{
+font-size:36px;
+margin-bottom:10px;
+}
+.hero p{
+font-size:18px;
+opacity:.95;
+}
+.menu{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin:25px 0;
+position:sticky;
+top:10px;
+z-index:999;
+background:white;
+padding:15px;
+border-radius:20px;
+box-shadow:0 6px 16px rgba(0,0,0,.08);
+}
+.menu a{
+text-decoration:none;
+padding:12px 18px;
+border:2px solid #5b8def;
+border-radius:16px;
+font-weight:bold;
+color:#5b8def;
+background:white;
+transition:.25s;
+}
+.menu a:hover{
+background:#5b8def;
+color:white;
+transform:translateY(-2px);
+}
+.section{
+background:white;
+padding:25px;
+border-radius:24px;
+margin-bottom:28px;
+box-shadow:0 6px 16px rgba(0,0,0,.06);
+}
+.section h2{
+font-size:30px;
+margin-bottom:15px;
+color:#304674;
+}
+.section p{
+margin-bottom:14px;
+font-size:17px;
+}
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:16px;
+margin-top:20px;
+}
+.card{
+border:2px solid #d9e4ff;
+border-radius:22px;
+padding:20px;
+background:#f8fbff;
+transition:.2s;
+}
+.card:hover{
+transform:translateY(-4px);
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+.card i{
+font-size:42px;
+margin-bottom:10px;
+color:#5b8def;
+}
+.card h3{
+margin-bottom:10px;
+}
+.example-box{
+background:#eef7ff;
+padding:18px;
+border-left:6px solid #5b8def;
+border-radius:16px;
+margin:18px 0;
+}
+.practice{
+background:#fff8e8;
+padding:20px;
+border-radius:18px;
+border:2px dashed #ffbf47;
+margin-top:20px;
+}
+.practice h3{
+margin-bottom:12px;
+color:#9a6200;
+}
+.btn-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:12px;
+margin-top:15px;
+}
+.action-btn{
+padding:16px;
+border-radius:18px;
+border:2px solid #7d63ff;
+background:white;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+transition:.25s;
+}
+.action-btn:hover{
+background:#7d63ff;
+color:white;
+}
+.result{
+margin-top:18px;
+padding:15px;
+border-radius:14px;
+display:none;
+font-weight:bold;
+}
+.good{
+background:#e8f9e8;
+color:#2b7a2b;
+}
+.bad{
+background:#ffe8e8;
+color:#b02a2a;
+}
+.footer{
+text-align:center;
+padding:25px;
+font-size:14px;
+color:#555;
+}
+.source-box{
+background:#f4f6fb;
+padding:20px;
+border-radius:18px;
+margin-top:20px;
+}
+.source-box ul{
+margin-left:20px;
+margin-top:10px;
+}
+@media(max-width:700px){
+.hero h1{font-size:28px;}
+.menu{position:relative;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+<h1><i class="ti ti-coins"></i> Educație Financiară pentru Copii și Adolescenți</h1>
+<p> Economii și Investiții explicate simplu, practic și interactiv 🚀</p>
+</div>
+
+<div class="menu">
+<a href="#s11">💰 Tipuri de economii</a>
+<a href="#tipuri">🏦 Exemple practice</a>
+<a href="#joc1">🎯 Joc practic</a>
+<a href="#s12">🌱 Tipuri de investitii</a>
+<a href="#investitii">📈 Investiții</a>
+<a href="#joc2">🪴 Plantăm banii</a>
+<a href="#surse">📚 Surse verificate</a>
+</div>
+
+<div class="section" id="s11">
+<h2>💰 Tipuri de economii</h2>
+<p>Economiile reprezintă bani păstrați pentru viitor. Specialiștii în educație financiară recomandă împărțirea obiectivelor în funcție de perioada de timp necesară pentru realizarea lor.</p>
+
+<div class="card-grid" id="tipuri">
+<div class="card">
+<i class="ti ti-clock"></i>
+<h3>Scopuri pe termen scurt</h3>
+<p>Obiective care pot fi atinse în câteva zile sau luni.</p>
+<p><strong>Exemple:</strong> carte, joc, ieșire cu prietenii, role.</p>
+</div>
+
+<div class="card">
+<i class="ti ti-calendar-time"></i>
+<h3>Scopuri pe termen mediu</h3>
+<p>Obiective care necesită economii timp de câteva luni sau 1–2 ani.</p>
+<p><strong>Exemple:</strong> bicicletă, telefon, curs.</p>
+</div>
+
+<div class="card">
+<i class="ti ti-rocket"></i>
+<h3>Scopuri pe termen lung</h3>
+<p>Obiective importante pentru viitor care necesită răbdare și disciplină.</p>
+<p><strong>Exemple:</strong> facultate, afacere, mașină, casă.</p>
+</div>
+</div>
+
+<div class="example-box">
+<h3>📌 Exemplu practic</h3>
+<p>Dacă economisești 50 lei pe lună:</p>
+<ul style="margin-left:20px; margin-top:10px;">
+<li>În 2 luni → 100 lei</li>
+<li>În 1 an → 600 lei</li>
+<li>În 3 ani → 1.800 lei</li>
+</ul>
+<p>Economiile mici pot deveni mari dacă ai consecvență.</p>
+</div>
+
+<div class="practice" id="joc1">
+<h3>🎯 Joc – Unde se potrivește obiectivul?</h3>
+<p>Apasă pe un obiectiv și vezi ce tip de economie reprezintă.</p>
+
+<div class="btn-grid">
+<button class="action-btn" onclick="showGoal('bicicleta')">🚲 Bicicletă</button>
+<button class="action-btn" onclick="showGoal('inghetata')">🍦 Înghețată</button>
+<button class="action-btn" onclick="showGoal('facultate')">🎓 Facultate</button>
+<button class="action-btn" onclick="showGoal('telefon')">📱 Telefon</button>
+<button class="action-btn" onclick="showGoal('casa')">🏠 Casă</button>
+<button class="action-btn" onclick="showGoal('joc')">🎮 Joc video</button>
+</div>
+
+<div id="goal-result" class="result"></div>
+</div>
+</div>
+
+<div class="section" id="s12">
+<h2>🌱 Introducere în conceptul de investiții</h2>
+<p>Investițiile reprezintă folosirea banilor pentru a produce alți bani în viitor. Spre deosebire de economii, investițiile implică un anumit risc, dar și posibilitatea unui câștig mai mare.</p>
+
+<div class="card-grid" id="investitii">
+<div class="card">
+<i class="ti ti-pig-money"></i>
+<h3>Economii</h3>
+<p>Banii sunt păstrați în siguranță.</p>
+<p>Risc mic ✅</p>
+<p>Câștig mic 📉</p>
+</div>
+
+<div class="card">
+<i class="ti ti-chart-line"></i>
+<h3>Investiții</h3>
+<p>Banii sunt folosiți pentru a crește.</p>
+<p>Risc mai mare ⚠️</p>
+<p>Posibil câștig mai mare 📈</p>
+</div>
+
+<div class="card">
+<i class="ti ti-seedling"></i>
+<h3>Regula seminței</h3>
+<p>Investițiile sunt asemănătoare cu plantarea unei semințe.</p>
+<p>Ai nevoie de timp, grijă și răbdare.</p>
+</div>
+</div>
+
+<div class="example-box">
+<h3>🌳 Exemplu simplu de investiție</h3>
+<p>Maria cumpără materiale pentru a crea brățări handmade cu 50 lei.</p>
+<p>După ce le vinde, obține 120 lei.</p>
+<p><strong>Profitul:</strong> 70 lei.</p>
+<p>Asta înseamnă că banii ei au „lucrat”.</p>
+</div>
+
+<h2 style="margin-top:35px;">📈 Tipuri de investiții pe piața bursieră</h2>
+
+<div class="card-grid">
+<div class="card">
+<i class="ti ti-building-bank"></i>
+<h3>Acțiuni</h3>
+<p>Cumperi o mică parte dintr-o companie precum Apple, Google sau Microsoft.</p>
+</div>
+
+<div class="card">
+<i class="ti ti-chart-bar"></i>
+<h3>ETF-uri</h3>
+<p>Fonduri care conțin mai multe companii la un loc. Sunt populare pentru începători.</p>
+</div>
+
+<div class="card">
+<i class="ti ti-cash-banknote"></i>
+<h3>Obligațiuni</h3>
+<p>Împrumuți bani unui stat sau unei companii și primești dobândă.</p>
+</div>
+
+<div class="card">
+<i class="ti ti-currency-bitcoin"></i>
+<h3>Criptomonede</h3>
+<p>Investiții digitale cu risc foarte mare și fluctuații puternice.</p>
+</div>
+</div>
+
+<div class="example-box">
+<h3>🌍 Cele mai cunoscute piețe bursiere</h3>
+<ul style="margin-left:20px; margin-top:10px;">
+<li>🇺🇸 New York Stock Exchange (NYSE)</li>
+<li>🇺🇸 NASDAQ</li>
+<li>🇬🇧 London Stock Exchange</li>
+<li>🇯🇵 Tokyo Stock Exchange</li>
+<li>🇩🇪 Bursa din Frankfurt</li>
+<li>🇷🇴 Bursa de Valori București (BVB)</li>
+</ul>
+<p>Există sute de burse în întreaga lume unde oamenii pot investi.</p>
+</div>
+
+<div class="example-box">
+<h3>🛡️ Cum investim în siguranță?</h3>
+<ul style="margin-left:20px; margin-top:10px;">
+<li>✔️ Avem nevoie de un broker verificat și autorizat.</li>
+<li>✔️ Brokerul este aplicația sau compania prin care cumpărăm investiții.</li>
+<li>✔️ Este important să verificăm dacă brokerul este reglementat.</li>
+<li>✔️ Investițiile serioase au nevoie de timp.</li>
+<li>✔️ De obicei oamenii investesc pe termen lung: 5, 10 sau chiar 20 ani.</li>
+<li>✔️ Nu investim bani de care avem nevoie urgent.</li>
+</ul>
+</div>
+
+<div class="practice" id="joc2">
+<h3>🪴 Joc – Unde plantăm banii?</h3>
+<p>Alege locul unde crezi că banii pot crește în timp.</p>
+
+<div class="btn-grid">
+<button class="action-btn" onclick="investChoice('dulciuri')">🍭 Dulciuri zilnice</button>
+<button class="action-btn" onclick="investChoice('carti')">📚 Cărți și educație</button>
+<button class="action-btn" onclick="investChoice('actiuni')">📈 Acțiuni</button>
+<button class="action-btn" onclick="investChoice('afacere')">🛍️ Mică afacere</button>
+<button class="action-btn" onclick="investChoice('haine')">👕 Haine purtate o dată</button>
+<button class="action-btn" onclick="investChoice('curs')">💻 Curs nou</button>
+</div>
+
+<div id="invest-result" class="result"></div>
+</div>
+</div>
+
+<div class="section">
+<h2>🧠 Ce trebuie să ținem minte?</h2>
+<div class="card-grid">
+<div class="card">
+<i class="ti ti-target-arrow"></i>
+<h3>Economiile au scop</h3>
+<p>Nu economisim doar ca să strângem bani, ci pentru obiective importante.</p>
+</div>
+
+<div class="card">
+<i class="ti ti-hourglass"></i>
+<h3>Timpul contează</h3>
+<p>Cu cât începi mai devreme, cu atât rezultatele pot fi mai mari.</p>
+</div>
+
+<div class="card">
+<i class="ti ti-brain"></i>
+<h3>Investim inteligent</h3>
+<p>Educația și dezvoltarea personală sunt printre cele mai bune investiții.</p>
+</div>
+</div>
+</div>
+
+<div class="section" id="surse">
+<h2>📚 Surse verificate și recomandate</h2>
+<div class="source-box">
+<p>Informațiile din acest atelier sunt adaptate pentru copii și adolescenți pe baza principiilor de educație financiară prezentate de:</p>
+<ul>
+<li>Organizația pentru Cooperare și Dezvoltare Economică (OECD) – Financial Education Guidelines</li>
+<li>Banca Națională a României – materiale de educație financiară</li>
+<li>Junior Achievement România</li>
+<li>Investopedia – concepte de bază despre economii și investiții</li>
+<li>World Bank Financial Literacy Resources</li>
+</ul>
+</div>
+</div>
+
+<div class="footer">
+<p>Creat pentru ateliere interactive de educație financiară 👏</p>
+</div>
+
+</div>
+
+<script>
+function showGoal(type){
+const result=document.getElementById('goal-result');
+result.style.display='block';
+
+const data={
+'bicicleta':['Termen mediu 🚲','Ai nevoie de câteva luni de economii pentru o bicicletă.',true],
+'inghetata':['Termen scurt 🍦','Poți strânge bani foarte repede pentru acest obiectiv.',true],
+'facultate':['Termen lung 🎓','Necesită mulți ani de planificare și economii.',true],
+'telefon':['Termen mediu 📱','Necesită economii constante câteva luni.',true],
+'casa':['Termen lung 🏠','Este un obiectiv mare care necesită ani de economii.',true],
+'joc':['Termen scurt 🎮','Poate fi cumpărat rapid dacă economisești.',true]
+};
+
+result.className='result good';
+result.innerHTML='<strong>'+data[type][0]+'</strong><br>'+data[type][1];
+}
+
+function investChoice(choice){
+const result=document.getElementById('invest-result');
+result.style.display='block';
+
+const goodChoices=['carti','actiuni','afacere','curs'];
+
+if(goodChoices.includes(choice)){
+result.className='result good';
+
+const texts={
+'carti':'📚 Educația poate produce bani în viitor prin cunoștințe noi.',
+'actiuni':'📈 Acțiunile pot crește în valoare în timp.',
+'afacere':'🛍️ O afacere poate genera profit dacă este bine organizată.',
+'curs':'💻 Un curs nou îți poate dezvolta abilitățile și veniturile.'
+};
+
+result.innerHTML='<strong>Investiție inteligentă!</strong><br>'+texts[choice];
+}else{
+result.className='result bad';
+
+const texts={
+'dulciuri':'🍭 Dulciurile oferă plăcere rapidă, dar nu produc valoare în viitor.',
+'haine':'👕 Unele haine își pierd rapid valoarea și nu produc bani.'
+};
+
+result.innerHTML='<strong>Nu este o investiție.</strong><br>'+texts[choice];
+}
+}
+</script>
+
+</body>
+</html>
